@@ -1,44 +1,15 @@
 #pragma once
 
 #include <iostream>
-
-struct Node {
-	int val;
-	Node* prev;
-	Node* next;
-	Node* prnt; 
-	Node* chld;
-	int degree;
-	bool mark;
-
-	Node() {
-		val = 0;
-		prev = next = prnt = chld = nullptr;
-		degree = 0;
-		mark = false;
-	}
-};
+#include "LinkedList.h"
 
 class FibonacciHeap{  
 	
-	Node* heap;
-	size_t size;
-	
-	void consolidate();
-
-	void _adtoList(Node*& f, Node*& s);
-
-	void cut(Node* node);
-
-	void cascadingcut(Node* p);
-
-	void deleteAll(Node* h);
-
-	void _cutfromList(Node*& node);
+	LinkedList* heap;
 
 public:
 	
-	FibonacciHeap() { heap = nullptr; size = 0;}
+	FibonacciHeap() { root = nullptr;}
 
 	Node* Insert(int val);
 	

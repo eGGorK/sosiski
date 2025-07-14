@@ -1,6 +1,10 @@
 #include <iostream>
-#include "../include/FibonacciHeap.h"
+#include "../include/LinkedList.h"
 
-int main(){ 
-    std::cout << "pidor" << std::endl;
+int main(){
+    LinkedList list;
+    list.push_back(5);
+    list.push_back(10);
+    list.push_back(1);
+    std::cout <<list.IsEmpty() << std::endl;
 }

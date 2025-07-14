@@ -8,4 +8,6 @@ include_directories(include)
 
 add_executable(FibonacciHeap  src/main.cpp 
                               include/FibonacciHeap.cpp 
-                              include/FibonacciHeap.h)
+                              include/FibonacciHeap.h
+                              include/LinkedList.cpp
+                              include/LinkedList.h)

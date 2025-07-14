@@ -73,7 +73,7 @@ int FibonacciHeap::DeleteMin() {
 }
 
 FibonacciHeap::~FibonacciHeap() {
-		if (heap)
+		if (heap != nullptr)
 			deleteAll(heap);
 }
 
