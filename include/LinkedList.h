@@ -26,11 +26,13 @@ public:
 
     Node* push_back(int val);
 
-    Node* pushPos(int val);
+    Node* push_front(int val);
 
     Node* Search(int val);
 
-    void pop();
+    void pop_back();
+    
+    void pop_front();
 
     bool IsEmpty();
 

@@ -3,30 +3,60 @@
 
 Node* LinkedList::push_back(int key){
     Node* tmp = new Node(key);
-    if (LinkedList::IsEmpty()){
+    if (LinkedList::IsEmpty() == true){
         tail = tmp;
         head = tmp;
+    }else{
+        tmp->prev = tail;
+        tail->next = tmp;
+        tail = tmp;
     }
-    tmp->prev = tail;
-
-    if (tail != nullptr){
-       tail->next = tmp;
-    }
-    tail = tmp;
+    size++;
     return tail;
 }
 
-void LinkedList::pop(){
-    if(head == nullptr){
-        return;
+Node* LinkedList::push_front(int key){
+    Node* tmp = new Node(key);
+    if (LinkedList::IsEmpty() == true){
+        tail = tmp;
+        head = tmp;
+    }else{
+        tmp->next = head;
+        head->prev = tmp;
+        head = tmp;
     }
-    if (size == 1){
-        delete head;
+    size++;
+    return tail;
+}
+
+void LinkedList::pop_back(){
+    if (LinkedList::IsEmpty() == true)
         return;
+    Node* tmp = tail;
+    if (tail->prev == nullptr){
+        delete tmp;
+        tail = nullptr;
+        head = nullptr;
+    }else{
+        tail = tail->prev;
+        delete tmp;
+        tail->next = nullptr;
     }
+    size--;
+}
+void LinkedList::pop_front(){
+    if (LinkedList::IsEmpty() == true)
+        return;
     Node* tmp = head;
-    head = head->next;
-    delete tmp;
+    if (head->next == nullptr){
+        delete tmp;
+        head = nullptr;
+        tail = nullptr;
+    }else{
+        head = head->next;
+        delete tmp;
+        head->prev = nullptr;
+    }
 }
 
 bool LinkedList::IsEmpty(){
@@ -37,15 +67,7 @@ bool LinkedList::IsEmpty(){
 }
 
 LinkedList::~LinkedList(){
-    if (head == nullptr)
-        return;
-    Node* current = head;
-    while (current->prev !=nullptr){
-        current = current->prev;
-    }
-    do {
-        Node* tmp = current;
-        current = current->next;
-        delete tmp;
-    }while (current != nullptr);
+    while (head != nullptr){
+        pop_back();
+    }       
 }
