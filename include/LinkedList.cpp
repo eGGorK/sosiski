@@ -57,6 +57,27 @@ void LinkedList::pop_front(){
         delete tmp;
         head->prev = nullptr;
     }
+    size--;
+}
+
+void LinkedList::erase(Node* node){
+    if (node == nullptr){
+        return;
+    }
+    if (node->next == nullptr){
+        pop_back();
+        return;
+    }
+    if (node->prev == nullptr){
+        pop_front();
+        return;
+    }
+    Node* left = node->prev;
+    Node* right = node->next;
+    left->next = right;
+    right->prev = left;
+    size--;
+    delete node;
 }
 
 bool LinkedList::IsEmpty(){
@@ -73,6 +94,7 @@ void LinkedList::merge(LinkedList* mlist){
     tail->next = mlist->head;
     mlist->head->prev = tail;
     tail = mlist->tail;
+    size+=mlist->size;
 }
 
 LinkedList::~LinkedList(){

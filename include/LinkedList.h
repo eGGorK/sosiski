@@ -32,6 +32,8 @@ public:
     
     void pop_front();
 
+    void erase(Node* node);
+
     void merge (LinkedList* mlist);
 
     bool IsEmpty();
