@@ -66,6 +66,15 @@ bool LinkedList::IsEmpty(){
     return false;
 }
 
+void LinkedList::merge(LinkedList* mlist){
+    if (mlist->IsEmpty() == true){
+        return;
+    }
+    tail->next = mlist->head;
+    mlist->head->prev = tail;
+    tail = mlist->tail;
+}
+
 LinkedList::~LinkedList(){
     while (head != nullptr){
         pop_back();

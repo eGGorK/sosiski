@@ -28,11 +28,11 @@ public:
 
     Node* push_front(int val);
 
-    Node* Search(int val);
-
     void pop_back();
     
     void pop_front();
+
+    void merge (LinkedList* mlist);
 
     bool IsEmpty();
 
