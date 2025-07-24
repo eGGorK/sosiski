@@ -87,14 +87,22 @@ bool LinkedList::IsEmpty(){
     return false;
 }
 
+
 void LinkedList::merge(LinkedList* mlist){
-    if (mlist->IsEmpty() == true){
+/*    if (mlist->IsEmpty() == true){
         return;
     }
     tail->next = mlist->head;
     mlist->head->prev = tail;
     tail = mlist->tail;
     size+=mlist->size;
+*/
+     Node* current = mlist->head;
+     while (current != nullptr){
+        push_back(current->key);
+        current = current->next;
+     }
+     mlist->~LinkedList();
 }
 
 LinkedList::~LinkedList(){
