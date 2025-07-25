@@ -4,25 +4,22 @@
 #include "LinkedList.h"
 
 class FibonacciHeap{  
-	
-	LinkedList* heap;
+
+	Node* min;
+	LinkedList* root;
 
 public:
 	
-	FibonacciHeap() { root = nullptr;}
+	FibonacciHeap();
 
-	Node* Insert(int val);
+	Node* Insert(int key);
 	
-	Node* merge(FibonacciHeap* fheap);
+	void merge(FibonacciHeap* fheap);
 
 	int DeleteMin();
 
-	size_t _size() const {
-		return size;
-	}
-
 	size_t _min() const {
-		return heap->val;
+		return min->key;
 	}
 
 	void decreaseKey(Node* node, int newval);

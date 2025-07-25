@@ -10,8 +10,8 @@ struct Node{
     Node* prnt;
 	LinkedList* chld;
 	bool mark;
-
-    Node(int k): key(k), next(nullptr), prev(nullptr), prnt(nullptr), chld(nullptr), mark(false) {}
+    size_t degree;
+    Node(int k): key(k), next(nullptr), prev(nullptr), prnt(nullptr), chld(nullptr), mark(false), degree(0) {}
 };
 
 class LinkedList{
@@ -37,6 +37,10 @@ public:
     void merge (LinkedList* mlist);
 
     bool IsEmpty();
+
+    size_t _size(){
+        return size;
+    }
 
     ~LinkedList();
 };
