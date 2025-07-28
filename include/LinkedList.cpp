@@ -1,8 +1,8 @@
 #include <iostream>
 #include "../include/LinkedList.h"
 
-Node* LinkedList::push_back(int key){
-    Node* tmp = new Node(key);
+ListNode* LinkedList::push_back(int key){
+    ListNode* tmp = new ListNode(key);
     if (LinkedList::IsEmpty() == true){
         tail = tmp;
         head = tmp;
@@ -15,8 +15,8 @@ Node* LinkedList::push_back(int key){
     return tail;
 }
 
-Node* LinkedList::push_front(int key){
-    Node* tmp = new Node(key);
+ListNode* LinkedList::push_front(int key){
+    ListNode* tmp = new ListNode(key);
     if (LinkedList::IsEmpty() == true){
         tail = tmp;
         head = tmp;
@@ -32,7 +32,7 @@ Node* LinkedList::push_front(int key){
 void LinkedList::pop_back(){
     if (LinkedList::IsEmpty() == true)
         return;
-    Node* tmp = tail;
+    ListNode* tmp = tail;
     if (tail->prev == nullptr){
         delete tmp;
         tail = nullptr;
@@ -44,10 +44,11 @@ void LinkedList::pop_back(){
     }
     size--;
 }
+
 void LinkedList::pop_front(){
     if (LinkedList::IsEmpty() == true)
         return;
-    Node* tmp = head;
+    ListNode* tmp = head;
     if (head->next == nullptr){
         delete tmp;
         head = nullptr;
@@ -60,7 +61,7 @@ void LinkedList::pop_front(){
     size--;
 }
 
-void LinkedList::erase(Node* node){
+void LinkedList::erase(ListNode* node){
     if (node == nullptr){
         return;
     }
@@ -72,8 +73,8 @@ void LinkedList::erase(Node* node){
         pop_front();
         return;
     }
-    Node* left = node->prev;
-    Node* right = node->next;
+    ListNode* left = node->prev;
+    ListNode* right = node->next;
     left->next = right;
     right->prev = left;
     size--;
@@ -89,7 +90,7 @@ bool LinkedList::IsEmpty(){
 
 
 void LinkedList::merge(LinkedList* mlist){
-/*    if (mlist->IsEmpty() == true){
+    /*    if (mlist->IsEmpty() == true){
         return;
     }
     tail->next = mlist->head;
@@ -97,9 +98,9 @@ void LinkedList::merge(LinkedList* mlist){
     tail = mlist->tail;
     size+=mlist->size;
 */
-     Node* current = mlist->head;
+     ListNode* current = mlist->head;
      while (current != nullptr){
-        push_back(current->key);
+        push_back(current->val->key);
         current = current->next;
      }
      mlist->~LinkedList();
