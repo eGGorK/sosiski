@@ -10,7 +10,8 @@ struct Node{
 	LinkedList* chld;
 	bool mark;
     size_t degree;
-    Node(int k): key(k), prnt(nullptr), chld(nullptr), mark(false), degree(0) {}
+    Node(int k);
+    ~Node();
 };
 
 class ListNode{
@@ -25,8 +26,15 @@ public:
         next = nullptr;
         prev = nullptr;
     }
-    ListNode* getNext();
-    ListNode* getPrev();
+    ListNode* getNext(){
+        return next;
+    }
+    ListNode* getPrev(){
+        return prev;
+    }
+    Node* getVal(){
+        return val;
+    }
     ~ListNode(){ delete val; }
     friend class LinkedList;
 };
@@ -49,7 +57,11 @@ public:
     
     void pop_front();
 
-    void erase(ListNode* node);
+    void erase(Node* node);
+    
+    ListNode* cut(Node* node);
+    
+    void past(ListNode* node);
 
     void merge (LinkedList* mlist);
 
@@ -59,5 +71,13 @@ public:
         return size;
     }
 
+    ListNode* getHead(){
+        return head;
+    }
+
     ~LinkedList();
+private:
+
+    ListNode* IsNode(Node* node);
+
 };

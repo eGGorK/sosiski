@@ -1,6 +1,18 @@
 #include <iostream>
 #include "../include/LinkedList.h"
 
+Node::Node(int k){
+    key = k;
+    chld = new LinkedList();
+    prnt = nullptr;
+    mark = false;
+    degree = 0;
+}
+
+Node::~Node(){
+    delete chld;
+}
+
 ListNode* LinkedList::push_back(int key){
     ListNode* tmp = new ListNode(key);
     if (LinkedList::IsEmpty() == true){
@@ -61,24 +73,66 @@ void LinkedList::pop_front(){
     size--;
 }
 
-void LinkedList::erase(ListNode* node){
+void LinkedList::erase(Node* node){
     if (node == nullptr){
         return;
     }
-    if (node->next == nullptr){
+    ListNode* nodeLN = IsNode(node);
+    if (nodeLN == nullptr){
+        return;
+    }
+    if (nodeLN->getNext() == nullptr){
         pop_back();
         return;
     }
-    if (node->prev == nullptr){
+    if (nodeLN->getPrev() == nullptr){
         pop_front();
         return;
     }
-    ListNode* left = node->prev;
-    ListNode* right = node->next;
+    ListNode* left = nodeLN->prev;
+    ListNode* right = nodeLN->next;
     left->next = right;
     right->prev = left;
     size--;
-    delete node;
+    delete nodeLN;
+}
+
+ListNode* LinkedList::cut(Node* node){
+    if (node == nullptr){
+        std::cerr<< "Net node - net Listnode" << std::endl;
+    }
+    ListNode* nodeLN = IsNode(node);
+    if (nodeLN->getNext() == nullptr && nodeLN->getPrev() == nullptr){
+        head = nullptr;
+        tail = nullptr;
+    }else if (nodeLN->getNext() == nullptr){
+        nodeLN->prev->next = nullptr;
+        tail = nodeLN->prev;
+    }else if (nodeLN->getPrev() == nullptr){
+        nodeLN->next->prev = nullptr;
+        head = nodeLN->next;
+    }else if (nodeLN->getNext() != nullptr && nodeLN->getPrev() != nullptr){
+        ListNode* left = nodeLN->prev;
+        ListNode* right = nodeLN->next;
+        left->next = right;
+        right->prev = left;
+    }
+    size--;
+    nodeLN->next = nullptr;
+    nodeLN->prev = nullptr;
+    return nodeLN;
+}
+
+void LinkedList::past(ListNode* node){
+    if (LinkedList::IsEmpty() == true){
+        tail = node;
+        head = node;
+    }else{
+        tail->next = node;
+        node->prev = tail;
+        tail = node;
+    }
+    size++;
 }
 
 bool LinkedList::IsEmpty(){
@@ -88,6 +142,16 @@ bool LinkedList::IsEmpty(){
     return false;
 }
 
+ListNode* LinkedList::IsNode(Node* node){
+    ListNode* current = head;
+    while (current != nullptr){
+         if (current->val == node){
+            return current;
+        }
+        current = current->next;
+    }
+    return nullptr;
+}
 
 void LinkedList::merge(LinkedList* mlist){
     /*    if (mlist->IsEmpty() == true){
