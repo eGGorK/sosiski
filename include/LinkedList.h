@@ -76,7 +76,6 @@ public:
     }
 
     ~LinkedList();
-private:
 
     ListNode* IsNode(Node* node);
 

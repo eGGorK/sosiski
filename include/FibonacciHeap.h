@@ -2,7 +2,6 @@
 
 #include <iostream>
 #include "LinkedList.h"
-
 class FibonacciHeap{  
 
 	Node* min;
@@ -12,7 +11,7 @@ public:
 	
 	FibonacciHeap();
 
-	Node* Insert(int key);
+	ListNode* Insert(int key);
 	
 	void merge(FibonacciHeap* fheap);
 
@@ -22,8 +21,15 @@ public:
 		return min->key;
 	}
 
-	void decreaseKey(Node* node, int newval);
+	void decreaseKey(ListNode* node, int newval);
 
 	~FibonacciHeap();
 
+private:
+	
+	void consolidate();
+
+	void cut(ListNode* node);
+
+	void cascadingCut(Node* node);
 };

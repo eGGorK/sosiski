@@ -4,9 +4,9 @@
 
 int main(){
 
- /*   FibonacciHeap heap;
+    FibonacciHeap heap;
     heap.Insert(5);
-    heap.Insert(10);
+    ListNode* node = heap.Insert(10);
     heap.Insert(1);
     
     FibonacciHeap heap2;
@@ -16,10 +16,11 @@ int main(){
     heap.merge(&heap2);
 
     heap.DeleteMin();
-*/
 
-    LinkedList list1;
-    Node* node = list1.push_back(1);
+    heap.decreaseKey(node, 1);
+/*
+   LinkedList list1;
+    ListNode* node = list1.push_back(1);
     list1.push_front(11);
     list1.push_back(111);
     list1.push_front(1111);
@@ -27,11 +28,9 @@ int main(){
     list1.push_front(111111);
     list1.pop_back();
     list1.pop_front();
-    delete node;
-    node = nullptr;
     
     LinkedList list2;
-    Node* node2 = list2.push_back(2);
+    ListNode* node2 = list2.push_back(2);
     list2.push_front(22);
     list2.push_back(222);
     list2.push_front(2222);
@@ -42,4 +41,5 @@ int main(){
     list2.erase(node2);
 
     list1.merge(&list2);
+*/
 }
